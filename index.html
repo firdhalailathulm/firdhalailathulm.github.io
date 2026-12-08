@@ -270,19 +270,21 @@
       border-radius: 20px;
       box-shadow: 0 2px 6px rgba(92, 122, 78, 0.1);
     }
+    /* Grid Keahlian Rapih di Desktop & HP */
     .skills-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
     }
     .skill-tag {
       background: #F4F7EC;
       color: #3B5435;
       border: 1px solid #D3E0C8;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      text-align: center;
       transition: transform 0.2s, background 0.2s;
     }
     .skill-tag:nth-child(even) {
@@ -491,6 +493,19 @@
       .highlights {
         grid-template-columns: 1fr;
       }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .skill-tag {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 12px;
+        line-height: 1.3;
+      }
       .content-body {
         padding: 0 20px 26px;
       }
@@ -565,16 +580,16 @@
 
         <h2 class="section-title">Keahlian Utama</h2>
         <div class="skills-grid">
-          <span class="skill-tag">Administrasi Perkantoran</span>
-          <span class="skill-tag">Pengarsipan Fisik &amp; Digital</span>
-          <span class="skill-tag">Data Entry &amp; Konversi Dokumen</span>
-          <span class="skill-tag">Pengelolaan Surat &amp; Nota Dinas</span>
-          <span class="skill-tag">Microsoft Excel &amp; Word</span>
-          <span class="skill-tag">Verifikasi Berkas &amp; Rekapitulasi</span>
-          <span class="skill-tag">Koordinasi Tim &amp; Kepemimpinan</span>
-          <span class="skill-tag">Ketelitian &amp; Kerahasiaan Data</span>
-          <span class="skill-tag">Konten Visual &amp; Media Sosial</span>
-          <span class="skill-tag">Psikoedukasi &amp; Pendampingan Siswa</span>
+          <span class="skill-tag">Administrasi Kantor</span>
+          <span class="skill-tag">Arsip Fisik &amp; Digital</span>
+          <span class="skill-tag">Data Entry &amp; Konversi</span>
+          <span class="skill-tag">Surat &amp; Nota Dinas</span>
+          <span class="skill-tag">MS Excel &amp; Word</span>
+          <span class="skill-tag">Verifikasi &amp; Rekap</span>
+          <span class="skill-tag">Koordinasi &amp; Pimpin Tim</span>
+          <span class="skill-tag">Ketelitian &amp; Kerahasiaan</span>
+          <span class="skill-tag">Konten &amp; Medsos</span>
+          <span class="skill-tag">Psikoedukasi Siswa</span>
         </div>
       </div>
 
