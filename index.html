@@ -89,7 +89,7 @@
     /* Hero Section */
     .hero {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.35fr 0.65fr;
       gap: 56px;
       align-items: center;
       padding: 40px 0 24px;
@@ -174,20 +174,28 @@
       background-color: var(--peach);
     }
 
-    /* Foto Profil Card */
+    /* Foto Profil Circle */
+    .photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     .photo-frame {
-      position: relative;
-      background: linear-gradient(160deg, var(--blue-soft) 0%, var(--gray-light) 55%, var(--peach) 100%);
-      padding: 14px;
-      border-radius: var(--radius);
+      width: 270px;
+      height: 270px;
+      padding: 10px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, var(--blue-soft) 0%, var(--gray-light) 55%, var(--peach) 100%);
+      box-shadow: 0 16px 36px rgba(18, 18, 20, 0.06);
     }
 
     .photo-frame img {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      height: 100%;
       object-fit: cover;
-      object-position: center top;
-      border-radius: 18px;
+      object-position: center 15%;
+      border-radius: 50%;
       display: block;
       background-color: var(--gray-light);
     }
@@ -266,7 +274,7 @@
       border-radius: 22px;
       padding: 36px 40px;
       display: grid;
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: 220px 1fr;
       gap: 32px;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
@@ -429,7 +437,8 @@
         padding-top: 12px;
       }
       .photo-frame {
-        max-width: 300px;
+        width: 210px;
+        height: 210px;
         order: -1;
       }
       section {
@@ -476,7 +485,7 @@
   </nav>
 
   <main>
-    <!-- Hero dengan Foto Profil dari Google Drive -->
+    <!-- Hero dengan Foto Profil Circle -->
     <section class="hero">
       <div>
         <div class="hero-eyebrow">
@@ -493,8 +502,10 @@
         </div>
       </div>
 
-      <div class="photo-frame">
-        <img src="https://drive.google.com/thumbnail?id=1gfCj4gqaZATA3dnagwia09YzC4beB6HY&sz=w1000" alt="Foto Profil Firdha Lailathul Mufidha">
+      <div class="photo-wrap">
+        <div class="photo-frame">
+          <img src="https://drive.google.com/thumbnail?id=1gfCj4gqaZATA3dnagwia09YzC4beB6HY&sz=w1000" alt="Foto Profil Firdha Lailathul Mufidha">
+        </div>
       </div>
     </section>
 
@@ -515,10 +526,6 @@
           <div class="meta-item">
             <span>Fokus Utama</span>
             <strong>Data Entry & Pengarsipan Dokumen</strong>
-          </div>
-          <div class="meta-item">
-            <span>Organisasi</span>
-            <strong>Ketua Pelaksana Seminar Psikologi (2024)</strong>
           </div>
         </div>
       </div>
@@ -548,16 +555,6 @@
             <div class="exp-role">Mahasiswa Magang — SMP Negeri 2 Muara Badak</div>
             <p class="exp-desc">
               Membantu pelaksanaan layanan bimbingan dan konseling siswa, pendataan serta pencocokan data siswa, menjadi guru pengganti, penataan administrasi perpustakaan, hingga memberikan psikoedukasi mengenai bullying, cyberbullying, dan pelecehan seksual.
-            </p>
-          </div>
-        </article>
-
-        <article class="exp-card">
-          <div class="exp-place">2024</div>
-          <div>
-            <div class="exp-role">Ketua Pelaksana Seminar Psikologi</div>
-            <p class="exp-desc">
-              Memimpin perencanaan dan pelaksanaan Seminar Psikologi bertema "Mengatasi Krisis Sosial Mahasiswa Generasi Z".
             </p>
           </div>
         </article>
