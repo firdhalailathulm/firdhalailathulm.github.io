@@ -3,511 +3,281 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio - Firdha Lailathul Mufidha</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Firdha Lailathul Mufidha — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --text: #2C2E2B;
+      --muted: #6C706A;
+      --matcha: #D7E5C8;
+      --matcha-dark: #4A5D3B;
+      --butter: #FBF1C3;
+      --butter-dark: #6E5D1A;
+      --pink: #F7D9E3;
+      --pink-dark: #7A3B51;
+      --border: #EAE6DC;
+      --radius: 24px;
+    }
+
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #FDF7DF 0%, #FCE9EE 50%, #F4F7E6 100%);
-      color: #2C3A29;
-      display: flex;
-      justify-content: center;
-      padding: 20px 12px;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px 80px;
       min-height: 100vh;
     }
+
     .container {
-      background: rgba(255, 253, 248, 0.97);
-      max-width: 780px;
-      width: 100%;
-      border-radius: 26px;
-      border: 1.5px solid #EBD8C3;
-      box-shadow: 0 18px 42px rgba(92, 122, 78, 0.12);
-      overflow: hidden;
+      max-width: 960px;
+      margin: 0 auto;
     }
-    /* Header & Banner Atas Hijau Matcha + Butter + Pink */
-    .hero-banner {
-      background: linear-gradient(135deg, #4E6E47 0%, #6A8E5E 65%, #84A676 100%);
-      padding: 24px 16px 68px;
-      position: relative;
-      color: #FFFDF7;
-      text-align: center;
-    }
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 18% 25%, rgba(253, 247, 223, 0.22) 0%, transparent 45%),
-                        radial-gradient(circle at 85% 75%, rgba(250, 220, 228, 0.25) 0%, transparent 50%);
-      pointer-events: none;
-    }
-    /* Header Judul Situs */
-    .site-header {
-      position: relative;
-      z-index: 2;
-      margin-bottom: 16px;
-    }
-    .site-header-badge {
-      display: inline-block;
-      background: rgba(253, 247, 223, 0.2);
-      border: 1px solid rgba(253, 247, 223, 0.35);
-      color: #FDF7DF;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 6px;
-    }
-    .site-header-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 21px;
-      font-weight: 700;
-      color: #FFFDF7;
-      letter-spacing: 0.3px;
-    }
-    /* Navigasi 4 Tab Sejajar 1 Baris */
-    .nav-tabs {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 253, 247, 0.18);
-      backdrop-filter: blur(8px);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 253, 247, 0.28);
-      position: relative;
-      z-index: 2;
-      max-width: 100%;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #FFFDF7;
-      padding: 8px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .tab-btn:hover {
-      background: rgba(250, 220, 228, 0.28);
-    }
-    .tab-btn.active {
-      background: #FADCE4;
-      color: #34472F;
-      box-shadow: 0 4px 12px rgba(62, 84, 56, 0.18);
-    }
-    /* Area Konten Utama */
-    .content-body {
-      padding: 0 32px 34px;
-    }
-    .page-section {
-      display: none;
-      animation: fadeSlide 0.35s ease;
-    }
-    .page-section.active {
-      display: block;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Foto Profil Menonjol ke Atas Banner */
-    .avatar-wrapper {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      margin: -56px auto 16px;
-      z-index: 3;
-    }
-    .avatar-img, .avatar-placeholder {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      border: 5px solid #FFFDF8;
-      box-shadow: 0 8px 22px rgba(78, 110, 71, 0.18);
-    }
-    .avatar-img {
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      background: #F9EEB6;
-    }
-    .avatar-placeholder {
-      background: linear-gradient(135deg, #F9EEB6, #FADCE4);
-      color: #3B5435;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      font-weight: 700;
-    }
-    .profile-head {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      color: #2B3B27;
-      letter-spacing: -0.3px;
-      margin-bottom: 8px;
-    }
-    .tagline {
-      display: inline-block;
-      background: #FADCE4;
-      color: #465B3F;
-      border: 1px solid #F2C3D0;
-      padding: 5px 15px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-    .meta {
-      font-size: 13px;
-      color: #687863;
-      line-height: 1.5;
-    }
-    .address-pill {
-      display: inline-block;
-      margin-top: 6px;
-      background: #F4F7EC;
-      border: 1px solid #D3E0C8;
-      color: #3B5435;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 14px;
-    }
-    /* Highlight 3 Kolom */
-    .highlights {
+
+    /* Bento Grid Layout */
+    .bento {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 18px;
     }
-    .stat-box {
-      background: #FCF6DC;
-      border: 1px solid #EFE0A8;
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .stat-box strong {
-      display: block;
-      font-size: 14px;
-      color: #3B5435;
-      margin-bottom: 2px;
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(44, 46, 43, 0.05);
     }
-    .stat-box span {
-      font-size: 11.5px;
-      color: #667761;
-    }
-    .bio-card {
-      background: #F7F9F2;
-      border-left: 4px solid #E89EB3;
-      padding: 18px 20px;
-      border-radius: 14px;
-      color: #3D4E39;
-      font-size: 14.5px;
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      color: #2B3B27;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, #E5D4C0, transparent);
-    }
-    .edu-card {
-      background: linear-gradient(135deg, #FDF6DA, #FCE8EE);
-      border: 1px solid #EED5C8;
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin-bottom: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .edu-card h3 {
-      font-size: 16px;
-      color: #2B3B27;
-    }
-    .edu-card span {
-      font-size: 13.5px;
-      color: #546B4E;
-      font-weight: 500;
-    }
-    .edu-badge {
-      background: #F9EEB6;
-      color: #34472F;
-      border: 1px solid #E5D48A;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 20px;
-      box-shadow: 0 2px 6px rgba(92, 122, 78, 0.1);
-    }
-    /* Grid Keahlian Rapih di Desktop & HP */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .skill-tag {
-      background: #F4F7EC;
-      color: #3B5435;
-      border: 1px solid #D3E0C8;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: center;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .skill-tag:nth-child(even) {
-      background: #FCEAF0;
-      border-color: #F3CBD7;
-      color: #5A3E48;
-    }
-    .skill-tag:nth-child(3n) {
-      background: #FCF5D8;
-      border-color: #EDE0A6;
-      color: #554D2B;
-    }
-    .skill-tag:hover {
-      transform: translateY(-2px);
-    }
-    /* Spasi Atas untuk Tab Non-Profil */
-    .subpage-space {
-      padding-top: 26px;
-    }
-    /* Timeline Pengalaman Kerja */
-    .timeline {
-      position: relative;
-      padding-left: 22px;
-      border-left: 2px solid #E8A5B8;
-    }
-    .exp-card {
-      position: relative;
-      background: #F8FAF3;
-      border: 1px solid #DCE5D0;
-      padding: 20px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .exp-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(91, 126, 82, 0.09);
-    }
-    .exp-card::before {
-      content: "";
-      position: absolute;
-      left: -29px;
-      top: 24px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #5B7E52;
-      border: 3px solid #FADCE4;
-    }
-    .exp-role {
-      font-size: 17px;
-      font-weight: 700;
-      color: #2B3B27;
-      margin-bottom: 4px;
-    }
-    .exp-place {
-      font-size: 13.5px;
-      color: #5B7E52;
-      font-weight: 600;
-      margin-bottom: 12px;
-      display: block;
-    }
-    .exp-card ul {
-      padding-left: 18px;
-      color: #42523E;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    .exp-card li {
-      margin-bottom: 6px;
-    }
-    /* Tab Sertifikat */
-    .cert-grid {
+
+    /* Span Utilities */
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--matcha) 140%);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .cert-card {
-      background: linear-gradient(135deg, #FCF8E6 0%, #F9FBF4 100%);
-      border: 1px solid #E6DEC3;
-      border-left: 4px solid #5B7E52;
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
       justify-content: space-between;
+      min-height: 240px;
+    }
+
+    .badge {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cert-card:nth-child(even) {
-      background: linear-gradient(135deg, #FDF0F4 0%, #FCF8E6 100%);
-      border-left-color: #E89EB3;
-    }
-    .cert-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(91, 126, 82, 0.08);
-    }
-    .cert-info {
-      flex: 1;
-      min-width: 220px;
-    }
-    .cert-tag {
-      display: inline-block;
-      background: #F9EEB6;
-      color: #3B4D35;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 12px;
-      margin-bottom: 6px;
-    }
-    .cert-card:nth-child(even) .cert-tag {
-      background: #FADCE4;
-      color: #4D383F;
-    }
-    .cert-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #2B3B27;
-      margin-bottom: 4px;
-    }
-    .cert-issuer {
-      font-size: 13px;
-      color: #566B50;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .cert-desc {
-      font-size: 13px;
-      color: #4F614A;
-      line-height: 1.5;
-    }
-    .cert-btn {
-      text-decoration: none;
-      background: #5B7E52;
-      color: #FFFDF8;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 12px;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-    .cert-btn:hover {
-      background: #44623D;
-    }
-    /* Tab Kontak */
-    .contact-desc {
-      color: #4D5E49;
-      font-size: 14.5px;
-      line-height: 1.65;
+      color: var(--matcha-dark);
+      width: fit-content;
       margin-bottom: 20px;
     }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #6B9E55;
+      border-radius: 50%;
     }
-    .contact-card {
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      font-style: italic;
+      color: var(--matcha-dark);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 520px;
+    }
+
+    /* Quick Profile Card */
+    .profile-card {
+      background: var(--butter);
+      border-color: #F0E3A8;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .profile-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--butter-dark);
+      margin-bottom: 8px;
+    }
+
+    .profile-text {
+      font-size: 0.95rem;
+      color: #4A4018;
+      font-weight: 500;
+    }
+
+    .location {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--butter-dark);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    /* Experience Items */
+    .exp-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .exp-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .exp-place {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .exp-desc {
+      font-size: 0.88rem;
+      color: #4A4D48;
+    }
+
+    /* Skills Card */
+    .skills-card {
+      background: var(--pink);
+      border-color: #EBC4D2;
+    }
+
+    .skills-card h2 {
+      color: var(--pink-dark);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--pink-dark);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Education & Highlights */
+    .edu-card {
+      background: var(--matcha);
+      border-color: #C3D6AF;
+    }
+
+    .edu-card h2 {
+      color: var(--matcha-dark);
+    }
+
+    /* Contact Links */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      background: #FCF7E3;
-      border: 1px solid #EDE0B4;
-      padding: 15px 20px;
-      border-radius: 15px;
+      gap: 16px;
+      background: var(--text);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .contact-bar h2 {
+      margin-bottom: 0;
+      color: #FFFFFF;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-link {
       text-decoration: none;
-      color: #2B3B27;
-      transition: all 0.25s ease;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s ease;
     }
-    .contact-card:hover {
-      background: #5B7E52;
-      color: #FFFDF8;
-      border-color: #5B7E52;
-      transform: translateX(4px);
+
+    .btn-link:hover {
+      background: var(--matcha);
+      color: var(--text);
     }
-    .contact-card:hover .contact-sub {
-      color: #E7F0E4;
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .contact-title {
-      font-weight: 700;
-      font-size: 15px;
-      display: block;
-    }
-    .contact-sub {
-      font-size: 13px;
-      color: #64755F;
-    }
-    .arrow-pill {
-      background: #FADCE4;
-      color: #4A383E;
-      padding: 6px 13px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .contact-card:hover .arrow-pill {
-      background: #F9EEB6;
-      color: #2B3B27;
-    }
-    @media (max-width: 560px) {
-      .nav-tabs {
-        flex-wrap: wrap;
-      }
-      .highlights {
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .bento {
         grid-template-columns: 1fr;
       }
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+      .span-2, .span-3 {
+        grid-column: span 1;
       }
-      .skill-tag {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 9px 10px;
-        font-size: 12px;
-        line-height: 1.3;
-      }
-      .content-body {
-        padding: 0 20px 26px;
+      .contact-bar {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -515,227 +285,111 @@
 <body>
 
   <div class="container">
-    <!-- Header & Navigasi 4 Tab Sejajar -->
-    <div class="hero-banner">
-      <div class="site-header">
-        <span class="site-header-badge">Digital Portfolio &amp; CV</span>
-        <div class="site-header-title">Firdha Lailathul Mufidha</div>
-      </div>
+    <div class="bento">
 
-      <div class="nav-tabs">
-        <button class="tab-btn active" onclick="openPage('profil', this)">Profil &amp; Keahlian</button>
-        <button class="tab-btn" onclick="openPage('pengalaman', this)">Pengalaman Kerja</button>
-        <button class="tab-btn" onclick="openPage('sertifikat', this)">Sertifikat</button>
-        <button class="tab-btn" onclick="openPage('kontak', this)">Kontak &amp; Sosmed</button>
-      </div>
-    </div>
+      <!-- Hero -->
+      <section class="card hero span-2">
+        <div class="badge"><span class="dot"></span> Open to Opportunities</div>
+        <div>
+          <h1>Halo, aku <span>Firdha Lailathul</span></h1>
+          <p class="subtitle">
+            Lulusan S1 Psikologi dengan ketertarikan kuat di bidang administrasi digital, pengarsipan dokumen, pengolahan data, serta layanan konseling & edukasi.
+          </p>
+        </div>
+      </section>
 
-    <div class="content-body">
-      <!-- TAB 1: PROFIL & KEAHLIAN -->
-      <div id="profil" class="page-section active">
-        <div class="avatar-wrapper">
-          <img
-            src="https://lh3.googleusercontent.com/d/1gfCj4gqaZATA3dnagwia09YzC4beB6HY=s400"
-            alt="Foto Profil Firdha Lailathul Mufidha"
-            class="avatar-img"
-            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
-          >
-          <div id="avatarFallback" class="avatar-placeholder">FLM</div>
+      <!-- Quick Info -->
+      <section class="card profile-card">
+        <div>
+          <div class="profile-label">Fokus Saat Ini</div>
+          <p class="profile-text">
+            Menyusun portofolio profesional & mendalami sertifikasi Administrasi Digital serta analisis psikometri.
+          </p>
+        </div>
+        <div class="location">📍 Samarinda, Kalimantan Timur</div>
+      </section>
+
+      <!-- Experience -->
+      <section class="card span-2">
+        <h2>Pengalaman Pilihan</h2>
+        
+        <div class="exp-item">
+          <div class="exp-role">Data Entry & Archivist</div>
+          <div class="exp-place">PT Abhyasa Putra Idara • Penempatan DPRD Provinsi Kaltim & BPMPD</div>
+          <p class="exp-desc">
+            Mengelola konversi dokumen fisik ke digital, pengarsipan surat masuk/keluar, nota dinas, laporan perjalanan dinas, serta rekapitulasi data kepegawaian.
+          </p>
         </div>
 
-        <div class="profile-head">
-          <h1>Firdha Lailathul Mufidha</h1>
-          <div class="tagline">Administrasi, Pengarsipan &amp; Data Entry</div>
-          <div class="meta">23 Tahun • Kelahiran Malang, Jawa Timur</div>
-          <div class="address-pill">Pesona Mahakam, Kel. Harapan Baru, Kec. Loa Janan Ilir, Samarinda</div>
+        <div class="exp-item">
+          <div class="exp-role">Magang Psikologi Pendidikan</div>
+          <div class="exp-place">SMP Negeri 2 Samarinda</div>
+          <p class="exp-desc">
+            Membantu layanan Bimbingan & Konseling, pengelolaan data siswa, administrasi perpustakaan, serta psikoedukasi anti-perundungan.
+          </p>
         </div>
 
-        <div class="highlights">
-          <div class="stat-box">
-            <strong>S1 Psikologi</strong>
-            <span>Lulusan UMKT</span>
-          </div>
-          <div class="stat-box">
-            <strong>Administrasi &amp; Arsip</strong>
-            <span>Fisik &amp; Digital</span>
-          </div>
-          <div class="stat-box">
-            <strong>Instansi &amp; Publik</strong>
-            <span>DPRD Kaltim, BPMPD, Ketua KPPS</span>
-          </div>
+        <div class="exp-item">
+          <div class="exp-role">Ketua KPPS</div>
+          <div class="exp-place">Administrasi Pemilihan Umum</div>
+          <p class="exp-desc">
+            Memimpin koordinasi tim, verifikasi administrasi pemilih, dan memastikan kelancaran serta ketertiban pencatatan hasil.
+          </p>
         </div>
+      </section>
 
-        <div class="bio-card">
-          Halo, aku <strong>Firdha</strong>! Lulusan S1 Psikologi yang memiliki minat kuat dan pengalaman langsung di bidang administrasi perkantoran, tata kelola surat-menyurat, pengarsipan dokumen fisik maupun digital, serta pengolahan data. Terbiasa bekerja secara teliti, rapi, menjaga kerahasiaan data, dan adaptif di lingkungan instansi pemerintahan, pendidikan, maupun pelayanan publik.
+      <!-- Skills -->
+      <section class="card skills-card">
+        <h2>Keahlian & Tools</h2>
+        <div class="tags">
+          <span class="tag">Microsoft Word</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Pengarsipan Digital</span>
+          <span class="tag">Data Entry</span>
+          <span class="tag">jamovi</span>
+          <span class="tag">Canva</span>
+          <span class="tag">HTML & GitHub</span>
+          <span class="tag">Psikoedukasi</span>
         </div>
+      </section>
 
-        <h2 class="section-title">Pendidikan</h2>
-        <div class="edu-card">
-          <div>
-            <h3>Sarjana Psikologi (S1)</h3>
-            <span>Universitas Muhammadiyah Kalimantan Timur (UMKT)</span>
-          </div>
-          <span class="edu-badge">Lulusan S1</span>
+      <!-- Education -->
+      <section class="card edu-card span-2">
+        <h2>Pendidikan & Proyek</h2>
+        <div class="exp-item" style="border-color: rgba(74, 93, 59, 0.2);">
+          <div class="exp-role">S1 Psikologi</div>
+          <div class="exp-place" style="color: #4A5D3B;">Universitas Muhammadiyah Kalimantan Timur (UMKT)</div>
+          <p class="exp-desc" style="color: #2E3A25;">
+            Mengembangkan skala pengukuran regulasi emosi 24 aitem pada pengemudi ojek online di Samarinda dengan analisis validitas dan reliabilitas menggunakan jamovi.
+          </p>
         </div>
+      </section>
 
-        <h2 class="section-title">Keahlian Utama</h2>
-        <div class="skills-grid">
-          <span class="skill-tag">Administrasi Kantor</span>
-          <span class="skill-tag">Arsip Fisik &amp; Digital</span>
-          <span class="skill-tag">Data Entry &amp; Konversi</span>
-          <span class="skill-tag">Surat &amp; Nota Dinas</span>
-          <span class="skill-tag">MS Excel &amp; Word</span>
-          <span class="skill-tag">Verifikasi &amp; Rekap</span>
-          <span class="skill-tag">Koordinasi &amp; Pimpin Tim</span>
-          <span class="skill-tag">Ketelitian &amp; Kerahasiaan</span>
-          <span class="skill-tag">Konten &amp; Medsos</span>
-          <span class="skill-tag">Psikoedukasi Siswa</span>
-        </div>
-      </div>
-
-      <!-- TAB 2: PENGALAMAN KERJA -->
-      <div id="pengalaman" class="page-section subpage-space">
-        <h2 class="section-title">Riwayat Pengalaman &amp; Kegiatan</h2>
-
-        <div class="timeline">
-          <div class="exp-card">
-            <div class="exp-role">Data Entry &amp; Administrasi Pengarsipan</div>
-            <span class="exp-place">PT Abhyasa Putra Idara, Samarinda • Penempatan: Kantor DPRD Provinsi Kaltim &amp; BPMPD</span>
-            <ul>
-              <li>Melakukan input dan konversi dokumen dari <em>hard file</em> ke <em>soft copy</em> sesuai standar perusahaan.</li>
-              <li>Mengolah dan memperbarui data secara akurat serta tepat waktu.</li>
-              <li>Mengelola pengarsipan dokumen fisik maupun digital agar tersusun rapi dan mudah diakses.</li>
-              <li>Mengelola administrasi surat masuk, surat keluar, laporan perjalanan dinas, dan nota dinas.</li>
-              <li>Menyusun rekapitulasi data serta dokumen karyawan menggunakan Microsoft Word dan Microsoft Excel.</li>
-              <li>Memastikan kelengkapan, ketelitian, dan kerahasiaan seluruh data yang dikelola.</li>
-            </ul>
-          </div>
-
-          <div class="exp-card">
-            <div class="exp-role">Ketua Kelompok Penyelenggara Pemungutan Suara (KPPS)</div>
-            <span class="exp-place">Kel. Harapan Baru, Kec. Loa Janan Ilir, Samarinda • Penyelenggaraan Pemilu</span>
-            <ul>
-              <li>Memimpin dan mengoordinasikan seluruh anggota tim KPPS dalam memastikan kelancaran operasional serta ketertiban administrasi di TPS.</li>
-              <li>Mengawasi proses verifikasi identitas dan pendataan kehadiran pemilih sesuai daftar pemilih tetap (DPT).</li>
-              <li>Bertanggung jawab atas kelengkapan logistik, keabsahan formulir berita acara, rekapitulasi penghitungan suara, serta pengarsipan dokumen resmi secara akurat dan tepat waktu.</li>
-            </ul>
-          </div>
-
-          <div class="exp-card">
-            <div class="exp-role">Mahasiswa Magang (Bimbingan Konseling &amp; Administrasi)</div>
-            <span class="exp-place">SMP Negeri 2 Muara Badak • Program Magang Kampus (2024)</span>
-            <ul>
-              <li>Membantu pelaksanaan layanan bimbingan dan konseling bagi siswa.</li>
-              <li>Melakukan pendataan, pengelolaan, dan pencocokan data siswa secara rapi.</li>
-              <li>Menjadi guru pengganti sesuai kebutuhan selama kegiatan belajar mengajar.</li>
-              <li>Membantu penataan administrasi perpustakaan dan kegiatan sekolah.</li>
-              <li>Memberikan psikoedukasi mengenai <em>bullying</em>, <em>cyberbullying</em>, serta pencegahan pelecehan seksual verbal dan nonverbal kepada siswa.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: SERTIFIKAT & PELATIHAN -->
-      <div id="sertifikat" class="page-section subpage-space">
-        <h2 class="section-title">Sertifikat &amp; Pelatihan</h2>
-
-        <div class="cert-grid">
-          <div class="cert-card">
-            <div class="cert-info">
-              <span class="cert-tag">Pelatihan HR &amp; Administrasi • Juli 2026</span>
-              <div class="cert-title">Online Training "Admin HR" Batch 7</div>
-              <div class="cert-issuer">Quantum HR Indonesia (PT Kompeten Indonesia Unggul)</div>
-              <p class="cert-desc">Materi: Administrasi personalia (database karyawan, rekap presensi, perjanjian kerja, slip gaji), administrasi rekrutmen, pelatihan, penilaian kinerja, serta administrasi umum.</p>
-            </div>
-            <a href="https://drive.google.com/file/d/1OWvSeITYuFluwP55iJ8qHCuwtfNdlBYm/view?usp=drive_link" target="_blank" class="cert-btn">Lihat Sertifikat →</a>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-info">
-              <span class="cert-tag">Pelatihan Kompetensi (80 JP) • Oktober 2026</span>
-              <div class="cert-title">Pembuatan Konten Visual untuk Sosial Media Marketing</div>
-              <div class="cert-issuer">LPK Bima Education Center, Samarinda</div>
-              <p class="cert-desc">Lulus uji kompetensi persiapan konten digital, pengelolaan media sosial, aplikasi daring, riset produk/merek, serta optimasi pemasaran digital.</p>
-            </div>
-            <a href="https://drive.google.com/file/d/1mBCt5LeFLIPmCbrrv8Ek9bQowRViBNUT/view?usp=drive_link" target="_blank" class="cert-btn">Lihat Sertifikat →</a>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-info">
-              <span class="cert-tag">Sertifikat Magang • Oktober 2024</span>
-              <div class="cert-title">Program Magang Bimbingan Konseling &amp; Administrasi</div>
-              <div class="cert-issuer">SMP Negeri 2 Muara Badak</div>
-              <p class="cert-desc">Menyelesaikan program magang selama 2 bulan di bidang pendampingan siswa, pendataan administrasi sekolah, serta psikoedukasi.</p>
-            </div>
-            <a href="https://drive.google.com/file/d/1fuhHctmp2n3EFCxt4wabte0I6nF4wsX7/view?usp=drive_link" target="_blank" class="cert-btn">Lihat Sertifikat →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 4: KONTAK & SOSMED -->
-      <div id="kontak" class="page-section subpage-space">
-        <h2 class="section-title">Kontak &amp; Sosial Media</h2>
-        <p class="contact-desc">
-          Tertarik berdiskusi lebih lanjut mengenai peluang kerja sama atau posisi di bidang administrasi dan pengarsipan? Silakan hubungi aku melalui salah satu kanal di bawah ini:
+      <!-- Soft Note -->
+      <section class="card">
+        <h2>Vibe & Gaya Kerja</h2>
+        <p class="exp-desc">
+          Teliti terhadap detail administratif, terstruktur dalam menyusun arsip maupun data, dan senang menciptakan tampilan visual yang rapi serta enak dipandang.
         </p>
+      </section>
 
-        <div class="contact-grid">
-          <a href="mailto:firdhalailathulmufida@gmail.com" class="contact-card">
-            <div>
-              <span class="contact-title">Email</span>
-              <span class="contact-sub">firdhalailathulmufida@gmail.com</span>
-            </div>
-            <span class="arrow-pill">Kirim Email →</span>
-          </a>
-
-          <a href="https://wa.me/6281349521188" target="_blank" class="contact-card">
-            <div>
-              <span class="contact-title">WhatsApp</span>
-              <span class="contact-sub">+62 813-4952-1188</span>
-            </div>
-            <span class="arrow-pill">Chat WA →</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/firdha-lailathul-mufidha-8b8353352/" target="_blank" class="contact-card">
-            <div>
-              <span class="contact-title">LinkedIn</span>
-              <span class="contact-sub">Firdha Lailathul Mufidha</span>
-            </div>
-            <span class="arrow-pill">Lihat Profil →</span>
-          </a>
-
-          <a href="https://www.instagram.com/firdha.lm" target="_blank" class="contact-card">
-            <div>
-              <span class="contact-title">Instagram</span>
-              <span class="contact-sub">@firdha.lm</span>
-            </div>
-            <span class="arrow-pill">Kunjungi →</span>
-          </a>
-
-          <a href="https://www.tiktok.com/@pixyzion?_r=1&_t=ZS-9C0HxVYSAgU" target="_blank" class="contact-card">
-            <div>
-              <span class="contact-title">TikTok</span>
-              <span class="contact-sub">@pixyzion</span>
-            </div>
-            <span class="arrow-pill">Kunjungi →</span>
-          </a>
+      <!-- Contact Bar -->
+      <section class="card contact-bar span-3">
+        <h2>Mari Terhubung</h2>
+        <div class="social-links">
+          <a class="btn-link" href="https://github.com/firdhalailathulm" target="_blank">GitHub</a>
+          <a class="btn-link" href="https://www.linkedin.com/search/results/all/?keywords=Firdha%20Lailathul%20Mufidha" target="_blank">LinkedIn</a>
+          <a class="btn-link" href="https://www.instagram.com/firdha.lm" target="_blank">Instagram</a>
+          <a class="btn-link" href="https://www.tiktok.com/@pixyzion" target="_blank">TikTok</a>
         </div>
-      </div>
+      </section>
+
     </div>
+
+    <footer>
+      Dibuat oleh Firdha Lailathul Mufidha © 2026
+    </footer>
   </div>
-
-  <script>
-    function openPage(pageId, btnElement) {
-      const pages = document.querySelectorAll('.page-section');
-      pages.forEach(page => page.classList.remove('active'));
-
-      const buttons = document.querySelectorAll('.tab-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
-
-      document.getElementById(pageId).classList.add('active');
-      btnElement.classList.add('active');
-    }
-  </script>
 
 </body>
 </html>
