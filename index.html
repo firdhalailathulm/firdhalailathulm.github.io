@@ -9,7 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Palet Warna dari Referensi */
       --bg: #F6F6F7;
       --surface: #FFFFFF;
       --gray-light: #E9E9EC;
@@ -296,37 +295,77 @@
       font-size: 0.94rem;
     }
 
-    /* Skills Soft Pills */
-    .skills-wrap {
+    /* Certificates Grid 2x2 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .cert-card {
       background-color: var(--surface);
       border: 1px solid var(--gray-light);
-      border-radius: var(--radius);
-      padding: 48px;
-    }
-
-    .pills {
+      border-radius: 22px;
+      padding: 30px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
-    .pill {
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-size: 0.9rem;
+    .cert-card:hover {
+      border-color: var(--peach);
+      transform: translateY(-2px);
+    }
+
+    .cert-date {
+      font-size: 0.8rem;
       font-weight: 500;
-      background-color: var(--gray-light);
-      color: var(--ink);
-    }
-
-    .pill.blue {
-      background-color: #E7EEF9;
       color: var(--blue-deep);
+      margin-bottom: 6px;
     }
 
-    .pill.peach {
-      background-color: #F4ECE8;
-      color: #6B534B;
+    .cert-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .cert-org {
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+    }
+
+    .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--gray-light);
+      padding: 9px 18px;
+      border-radius: 99px;
+      width: fit-content;
+      transition: background-color 0.25s ease;
+    }
+
+    .cert-link:hover {
+      background-color: var(--peach);
+    }
+
+    .cert-pending {
+      background-color: #EDF2FA;
+      color: var(--blue-deep);
+      cursor: default;
+    }
+
+    .cert-pending:hover {
+      background-color: #EDF2FA;
     }
 
     /* Contact Section */
@@ -382,6 +421,7 @@
       }
       .nav-links {
         gap: 16px;
+        font-size: 0.85rem;
       }
       .hero {
         grid-template-columns: 1fr;
@@ -411,7 +451,13 @@
         gap: 12px;
         padding: 28px 24px;
       }
-      .skills-wrap, .contact-card {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+      .cert-card {
+        padding: 26px 24px;
+      }
+      .contact-card {
         padding: 36px 24px;
       }
     }
@@ -424,22 +470,22 @@
     <div class="nav-links">
       <a href="#tentang">Tentang</a>
       <a href="#pengalaman">Pengalaman</a>
-      <a href="#keahlian">Keahlian</a>
+      <a href="#sertifikat">Sertifikat</a>
       <a href="#kontak">Kontak</a>
     </div>
   </nav>
 
   <main>
-    <!-- Hero dengan Foto Profil -->
+    <!-- Hero dengan Foto Profil dari Google Drive -->
     <section class="hero">
       <div>
         <div class="hero-eyebrow">
           <span class="hero-dot"></span>
           Samarinda, Indonesia
         </div>
-        <h1>Tenang, rapi, dan <em>terstruktur.</em></h1>
+        <h1>Firdha Lailathul <em>Mufidha.</em></h1>
         <p class="hero-desc">
-          Halo, aku Firdha Lailathul Mufidha — lulusan S1 Psikologi yang berfokus pada administrasi digital, pengarsipan dokumen, dan pengolahan data yang akurat.
+          Lulusan S1 Psikologi dengan pengalaman sebagai Data Entry. Berfokus pada pengolahan data, pengarsipan dokumen, serta pengelolaan administrasi yang teliti dan terorganisir.
         </p>
         <div class="hero-actions">
           <a href="#pengalaman" class="btn-primary">Lihat Pengalaman</a>
@@ -448,8 +494,7 @@
       </div>
 
       <div class="photo-frame">
-        <!-- Upload foto ke repo GitHub dengan nama foto.jpg -->
-        <img src="foto.jpg" alt="Foto Profil Firdha Lailathul Mufidha">
+        <img src="https://drive.google.com/thumbnail?id=1gfCj4gqaZATA3dnagwia09YzC4beB6HY&sz=w1000" alt="Foto Profil Firdha Lailathul Mufidha">
       </div>
     </section>
 
@@ -459,21 +504,21 @@
         <div>
           <div class="section-label">Tentang</div>
           <p>
-            Aku percaya pekerjaan administrasi dan pengelolaan data yang baik harus terasa jelas, rapi, dan mudah diakses oleh siapa saja. Berlatar belakang psikologi dari Universitas Muhammadiyah Kalimantan Timur, aku memadukan ketelitian administratif dengan kepekaan dalam komunikasi dan layanan masyarakat.
+            Terbiasa melakukan input dan konversi dokumen, mengelola surat masuk dan surat keluar, serta menyusun rekapitulasi data secara teliti. Mampu bekerja secara terorganisir, cepat beradaptasi, dan siap berkontribusi di lingkungan kerja profesional.
           </p>
         </div>
         <div class="about-meta">
           <div class="meta-item">
             <span>Pendidikan</span>
-            <strong>S1 Psikologi — UMKT</strong>
+            <strong>S1 Psikologi — UMKT (2021–2026) • IPK 3,27</strong>
           </div>
           <div class="meta-item">
             <span>Fokus Utama</span>
-            <strong>Administrasi Digital & Pengarsipan</strong>
+            <strong>Data Entry & Pengarsipan Dokumen</strong>
           </div>
           <div class="meta-item">
-            <span>Riset Pilihan</span>
-            <strong>Skala Regulasi Emosi (24 Aitem)</strong>
+            <span>Organisasi</span>
+            <strong>Ketua Pelaksana Seminar Psikologi (2024)</strong>
           </div>
         </div>
       </div>
@@ -488,55 +533,89 @@
 
       <div class="exp-grid">
         <article class="exp-card">
-          <div class="exp-place">DPRD Provinsi Kaltim & BPMPD</div>
+          <div class="exp-place">November 2025 – Maret 2026</div>
           <div>
-            <div class="exp-role">Data Entry & Archivist — PT Abhyasa Putra Idara</div>
+            <div class="exp-role">Data Entry — PT Abhyasa Idara Proteksi</div>
             <p class="exp-desc">
-              Menangani konversi dokumen fisik ke digital, penataan arsip surat masuk/keluar, penyusunan nota dinas, laporan perjalanan dinas, serta rekapitulasi data kepegawaian menggunakan Microsoft Word dan Excel.
+              Melakukan input dan konversi dokumen dari hard file ke soft copy, mengelola pengarsipan fisik maupun digital, surat masuk/keluar, laporan perjalanan dinas, nota dinas, serta menyusun rekapitulasi data dan dokumen karyawan dengan akurat.
             </p>
           </div>
         </article>
 
         <article class="exp-card">
-          <div class="exp-place">SMP Negeri 2 Samarinda</div>
+          <div class="exp-place">Juli 2024 – Agustus 2024</div>
           <div>
-            <div class="exp-role">Magang Psikologi Pendidikan</div>
+            <div class="exp-role">Mahasiswa Magang — SMP Negeri 2 Muara Badak</div>
             <p class="exp-desc">
-              Mendukung layanan bimbingan dan konseling siswa, administrasi data serta perpustakaan, hingga pelaksanaan psikoedukasi seputar pencegahan perundungan dan pelecehan.
+              Membantu pelaksanaan layanan bimbingan dan konseling siswa, pendataan serta pencocokan data siswa, menjadi guru pengganti, penataan administrasi perpustakaan, hingga memberikan psikoedukasi mengenai bullying, cyberbullying, dan pelecehan seksual.
             </p>
           </div>
         </article>
 
         <article class="exp-card">
-          <div class="exp-place">Pemilihan Umum Lokal</div>
+          <div class="exp-place">2024</div>
           <div>
-            <div class="exp-role">Ketua KPPS</div>
+            <div class="exp-role">Ketua Pelaksana Seminar Psikologi</div>
             <p class="exp-desc">
-              Mengkoordinasikan tim operasional, memastikan verifikasi administrasi pemilih berjalan tertib, serta menjaga ketepatan pencatatan dokumen hasil pemilihan.
+              Memimpin perencanaan dan pelaksanaan Seminar Psikologi bertema "Mengatasi Krisis Sosial Mahasiswa Generasi Z".
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Keahlian -->
-    <section id="keahlian">
-      <div class="skills-wrap">
-        <div class="section-header" style="margin-bottom: 28px;">
-          <div class="section-label">Keahlian & Perangkat</div>
-          <h2>Tools yang Aku Gunakan</h2>
-        </div>
-        <div class="pills">
-          <span class="pill blue">Administrasi Digital</span>
-          <span class="pill">Microsoft Word</span>
-          <span class="pill">Microsoft Excel</span>
-          <span class="pill peach">Pengarsipan Dokumen</span>
-          <span class="pill">Data Entry</span>
-          <span class="pill blue">jamovi (Psikometri)</span>
-          <span class="pill peach">Canva</span>
-          <span class="pill">HTML & GitHub Pages</span>
-          <span class="pill">Psikoedukasi</span>
-        </div>
+    <!-- Sertifikat & Pelatihan -->
+    <section id="sertifikat">
+      <div class="section-header">
+        <div class="section-label">Sertifikat & Pelatihan</div>
+        <h2>Pengembangan Diri</h2>
+      </div>
+
+      <div class="cert-grid">
+        <article class="cert-card">
+          <div>
+            <div class="cert-date">BPVP</div>
+            <div class="cert-title">Pelatihan Digital Office Administration</div>
+            <div class="cert-org">Balai Pelatihan Vokasi dan Produktivitas</div>
+          </div>
+          <span class="cert-link cert-pending">Sertifikat dalam proses</span>
+        </article>
+
+        <article class="cert-card">
+          <div>
+            <div class="cert-date">06–14 Oktober 2026 • 80 JP</div>
+            <div class="cert-title">Pelatihan Pembuatan Konten Visual untuk Sosial Media Marketing</div>
+            <div class="cert-org">LPK Bima Education Center</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1mBCt5LeFLIPmCbrrv8Ek9bQowRViBNUT/view?usp=drive_link" target="_blank" class="cert-link">Lihat Sertifikat ↗</a>
+        </article>
+
+        <article class="cert-card">
+          <div>
+            <div class="cert-date">29 Juli 2026</div>
+            <div class="cert-title">Online Training "Admin HR" Batch 7</div>
+            <div class="cert-org">Quantum HR Indonesia — PT Kompeten Indonesia Unggul</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1OWvSeITYuFluwP55iJ8qHCuwtfNdlBYm/view?usp=drive_link" target="_blank" class="cert-link">Lihat Sertifikat ↗</a>
+        </article>
+
+        <article class="cert-card">
+          <div>
+            <div class="cert-date">28 Oktober 2024</div>
+            <div class="cert-title">Sertifikat Magang (2 Bulan)</div>
+            <div class="cert-org">SMP Negeri 2 Muara Badak</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1fuhHctmp2n3EFCxt4wabte0I6nF4wsX7/view?usp=drive_link" target="_blank" class="cert-link">Lihat Sertifikat ↗</a>
+        </article>
+
+        <article class="cert-card">
+          <div>
+            <div class="cert-date">26–27 Agustus 2021</div>
+            <div class="cert-title">Peserta MASTA (Masa Ta'aruf) 2021</div>
+            <div class="cert-org">Ikatan Mahasiswa Muhammadiyah Kalimantan Timur</div>
+          </div>
+          <a href="https://drive.google.com/file/d/1FTvGGDsYVZzJnMelzDG2Q3i_l5u8yf3g/view?usp=drive_link" target="_blank" class="cert-link">Lihat Sertifikat ↗</a>
+        </article>
       </div>
     </section>
 
@@ -546,10 +625,11 @@
         <div class="section-label" style="color: var(--blue-deep);">Mari Terhubung</div>
         <h2>Senang bisa berkenalan.</h2>
         <p>
-          Terbuka untuk diskusi seputar peluang kerja administrasi digital, pengolahan data, maupun kolaborasi proyek lainnya.
+          Terbuka untuk diskusi seputar peluang kerja administrasi, data entry, maupun kolaborasi proyek lainnya.
         </p>
         <div class="social-row">
-          <a href="https://github.com/firdhalailathulm" target="_blank" class="social-link">GitHub</a>
+          <a href="mailto:firdhalailathulmufida@gmail.com" class="social-link">Email</a>
+          <a href="https://wa.me/6281349521188" target="_blank" class="social-link">WhatsApp</a>
           <a href="https://www.linkedin.com/search/results/all/?keywords=Firdha%20Lailathul%20Mufidha" target="_blank" class="social-link">LinkedIn</a>
           <a href="https://www.instagram.com/firdha.lm" target="_blank" class="social-link">Instagram</a>
           <a href="https://www.tiktok.com/@pixyzion" target="_blank" class="social-link">TikTok</a>
